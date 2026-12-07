@@ -190,6 +190,18 @@
     letter-spacing: 2px;
 }
 
+.tib-map {
+    display: block;
+    max-width: 52rem;
+    margin: 0 auto 2rem;
+}
+
+.tib-map img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 /* ── Section Headers ────────────────────────────── */
 .tib-section-title {
     font-family: var(--tib-font-display);
