@@ -365,6 +365,52 @@
     font-style: italic;
 }
 
+.tib-char-portrait.has-requirement {
+    position: relative;
+}
+
+.tib-requirement {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    border-top: 1px solid var(--tib-gold-dim);
+    padding: 10px 13px 12px;
+    background: rgba(12, 10, 7, 0.9);
+}
+
+.tib-char-card.menu-open .tib-requirement {
+    display: block;
+}
+
+.tib-requirement small {
+    display: block;
+    font: 11px/1.5 var(--tib-font-serif);
+    color: var(--tib-muted);
+    margin-bottom: 3px;
+}
+
+.tib-requirement a {
+    display: inline-block;
+    color: var(--tib-gold-bright);
+    font: 14px/1.4 var(--tib-font-serif);
+    text-decoration: underline;
+    text-decoration-color: var(--tib-gold-dim);
+    text-underline-offset: 3px;
+}
+
+.tib-requirement a:hover {
+    color: #eee4cf;
+    text-decoration-color: currentColor;
+}
+
+.tib-requirement a:focus-visible {
+    outline: 2px solid var(--tib-gold);
+    outline-offset: 4px;
+}
+
 /* Coming Soon state */
 .tib-char-card.coming-soon {
     cursor: default;
