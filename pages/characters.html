@@ -147,6 +147,7 @@
         /* ── World Grid ──────────────────────────────── */
         .world-grid {
             display: grid;
+            align-items: start;
             grid-template-columns: repeat(auto-fill, minmax(200px, 220px));
             gap: 1.5rem;
         }
@@ -167,6 +168,7 @@
         }
 
         .world-thumbnail {
+            position: relative;
             width: 100%;
             aspect-ratio: 2 / 3;
             overflow: hidden;
@@ -305,12 +307,13 @@
 
                 <a href="worlds/anomalous-studies-institute.html" class="world-card">
                     <div class="world-thumbnail">
-                        <img src="../images/misc/asi/containment-breach.webp" alt="Containment Breach, Anomalous Studies Institute" width="660" height="990" loading="lazy">
+                        <img src="../images/misc/asi/containment-breach.webp?v=hooded" alt="Containment Breach cover" width="660" height="990" loading="lazy">
+                        <div class="world-overlay">
+                            <div class="overlay-desc">Post-nuclear America, 1989. A secret facility in the Colorado wilderness captures and studies the anomalies the fallout left behind.</div>
+                            <div class="overlay-action">→ Explore Setting</div>
+                        </div>
                     </div>
-                    <div class="world-overlay">
-                        <div class="overlay-desc">Post-nuclear America, 1989. A secret facility in the Colorado wilderness captures and studies the anomalies the fallout left behind.</div>
-                        <div class="overlay-action">→ Explore Setting</div>
-                    </div>
+                    <div class="world-name">Anomalous Studies Institute</div>
                 </a>
 
             </div>
