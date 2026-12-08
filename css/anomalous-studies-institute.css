@@ -254,7 +254,7 @@
     cursor: pointer;
 }
 
-.asi-char-card:hover {
+.asi-char-card:not(.coming-soon):hover {
     border-color: var(--asi-olive-dim);
 }
 
@@ -302,24 +302,28 @@
 }
 
 .asi-char-card.coming-soon .asi-char-portrait {
-    filter: grayscale(0.7) brightness(0.45);
+    display: grid;
+    place-content: center;
+    gap: 0.4rem;
+    aspect-ratio: 4 / 3;
+    padding: 0.6rem;
+    background: radial-gradient(ellipse at center, var(--asi-olive-glow), transparent 78%), var(--asi-surface);
+    text-align: center;
+}
+
+.asi-char-placeholder-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--asi-olive);
 }
 
 .asi-char-soon-badge {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
     font-family: var(--asi-font-display);
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    color: var(--asi-muted);
+    color: var(--asi-cold-white);
     text-transform: uppercase;
-    letter-spacing: 3px;
-    background: rgba(10, 11, 13, 0.88);
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--asi-dark-border);
-    pointer-events: none;
+    letter-spacing: 0.12em;
 }
 
 /* ── Character Context Menu (in-place unfold) ───── */
@@ -556,7 +560,7 @@
     }
 
     .asi-char-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .asi-jump-nav {
@@ -579,11 +583,6 @@
 @media (max-width: 420px) {
     .asi-hero-title {
         font-size: 1.6rem;
-    }
-
-    .asi-char-grid {
-        grid-template-columns: 1fr;
-        max-width: 220px;
     }
 }
 
