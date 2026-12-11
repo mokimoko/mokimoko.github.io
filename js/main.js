@@ -178,7 +178,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // catbox (and most file hosts) are cross-origin, so <a download> is
     // ignored and the browser just opens the file. Fetching as a blob lets
     // us save it with the intended filename; falls back to opening on error.
-    async function downloadSong(link) {
+    async function downloadFile(link) {
+        if (link.hasAttribute('aria-busy')) return;
+        link.setAttribute('aria-busy', 'true');
         const url = link.href;
         const filename = link.dataset.filename || 'song.mp3';
         const original = link.textContent;
@@ -191,13 +193,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const a = document.createElement('a');
             a.href = blobUrl;
             a.download = filename;
+            a.addEventListener('click', event => event.stopPropagation());
             document.body.appendChild(a);
             a.click();
             a.remove();
             URL.revokeObjectURL(blobUrl);
         } catch (err) {
-            window.open(url, '_blank', 'noopener');
+            if (link.classList.contains('sprite-download')) location.assign(url);
+            else window.open(url, '_blank', 'noopener');
         } finally {
+            link.removeAttribute('aria-busy');
             link.textContent = original;
             const more = link.closest('.song-player-more');
             if (more) more.classList.remove('open');
@@ -219,11 +224,12 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const dl = e.target.closest('.song-download');
+        const dl = e.target.closest('.song-download, .sprite-download');
         if (dl) {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
             e.preventDefault();
             e.stopPropagation();
-            downloadSong(dl);
+            downloadFile(dl);
             return;
         }
 

@@ -421,7 +421,8 @@
     pointer-events: auto;
 }
 
-.tib-char-menu a {
+.tib-char-menu a,
+.tib-sprites summary {
     display: block;
     padding: 0.4rem 0.55rem;
     text-decoration: none;
@@ -436,12 +437,14 @@
     transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease, color 0.15s ease;
 }
 
-.tib-char-menu a:hover {
+.tib-char-menu a:hover,
+.tib-sprites summary:hover {
     background: var(--tib-gold-glow);
     color: #fff;
 }
 
-.tib-char-card.menu-open .tib-char-menu a {
+.tib-char-card.menu-open .tib-char-menu a,
+.tib-char-card.menu-open .tib-sprites summary {
     opacity: 1;
     transform: translateY(0);
 }
@@ -459,13 +462,41 @@
     position: relative;
 }
 
-.tib-versioned:focus-within .tib-char-menu a {
+.tib-versioned:focus-within .tib-char-menu a,
+.tib-versioned:focus-within .tib-sprites summary {
     opacity: 1;
     transform: none;
 }
 
 .tib-versioned:focus-within .tib-char-overlay {
     opacity: 1;
+}
+
+.tib-versioned .tib-char-menu {
+    max-height: 100%;
+    max-width: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    box-sizing: border-box;
+}
+
+.tib-sprites summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.tib-sprites summary::-webkit-details-marker { display: none; }
+.tib-sprites summary::after { content: ' ▾'; color: var(--tib-gold-bright); }
+.tib-sprites[open] summary::after { content: ' ▴'; }
+
+.tib-sprites .sprite-download {
+    padding: 0.22rem 0.5rem 0.22rem 1.15rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--tib-gold-bright);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .tib-char-menu .tib-helper {
@@ -488,6 +519,16 @@
 @media (hover: none), (pointer: coarse) {
     .tib-v2 .tib-helper {
         display: block;
+    }
+}
+
+@media (min-width: 421px) and (max-width: 480px) {
+    .tib-char-menu:has(.tib-sprites[open]) {
+        padding: 0.25rem;
+    }
+
+    .tib-char-menu:has(.tib-sprites[open]) :is(a:not(.tib-helper, .sprite-download), summary) {
+        padding-block: 0.27rem;
     }
 }
 

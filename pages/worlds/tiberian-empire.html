@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Tiberian Empire | Moki</title>
     <link rel="stylesheet" href="../../css/style.css">
-    <link rel="stylesheet" href="../../css/tiberian-empire.css?v=downloads-2">
+    <link rel="stylesheet" href="../../css/tiberian-empire.css?v=sprite-sets-1">
 </head>
 <body class="nav-autohide">
     <!-- Loading Effect -->
@@ -171,7 +171,12 @@
                                 <a href="../../downloads/characters/tiberian-empire/Marcel.png" download="Marcel-v2.png" aria-describedby="marcel-helper" onclick="event.stopPropagation()">Download Card v2</a>
                                 <a class="tib-helper" id="marcel-helper" href="https://github.com/n0vi028/JS-Slash-Runner" target="_blank" rel="noopener" onclick="event.stopPropagation()">Requires Tavern Helper ↗</a>
                             </div>
-                            <a href="https://files.catbox.moe/4y58rt.zip" target="_blank" rel="noopener" onclick="event.stopPropagation()">Download Sprites</a>
+                            <details class="tib-sprites">
+                                <summary>Download Sprites</summary>
+                                <a class="sprite-download" href="https://files.catbox.moe/r362ge.zip" data-filename="Marcel - Default.zip">Default</a>
+                                <a class="sprite-download" href="https://files.catbox.moe/haryzs.zip" data-filename="Marcel - Formal.zip">Formal</a>
+                                <a class="sprite-download" href="https://files.catbox.moe/ydgw2m.zip" data-filename="Marcel - Casual at Home.zip">Casual at Home</a>
+                            </details>
                             <a href="https://chub.ai/characters/Mokiikitty/marcel-tiberian-empire-verse-137278b8aa29" target="_blank" rel="noopener" onclick="event.stopPropagation()">Venus Chub Link</a>
                             <a href="https://janitorai.com/characters/8b4aa58d-0140-4afa-a6c9-19eb39ff661c_character-marcel-darroway-tiberian-empire" target="_blank" rel="noopener" onclick="event.stopPropagation()">Janitor Link</a>
                         </div>
@@ -343,19 +348,27 @@
     <!-- Back to Top -->
     <button class="back-to-top tib-themed" aria-label="Back to top">↑</button>
 
-    <script src="../../js/main.js"></script>
+    <script src="../../js/main.js?v=sprite-sets-1"></script>
     <script>
+        function closeCharMenus() {
+            document.querySelectorAll('.tib-char-card.menu-open').forEach(card => {
+                card.classList.remove('menu-open');
+                card.querySelectorAll('.tib-sprites[open]').forEach(menu => menu.open = false);
+            });
+        }
+
         function toggleCharMenu(card, event) {
+            if (event?.target.closest('.tib-sprites')) return;
             const menu = card.querySelector('.tib-char-menu');
             if (!menu) return;
             const wasOpen = card.classList.contains('menu-open');
-            document.querySelectorAll('.tib-char-card.menu-open').forEach(c => c.classList.remove('menu-open'));
+            closeCharMenus();
             if (!wasOpen) card.classList.add('menu-open');
         }
 
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.tib-char-card')) {
-                document.querySelectorAll('.tib-char-card.menu-open').forEach(c => c.classList.remove('menu-open'));
+                closeCharMenus();
             }
         });
 
