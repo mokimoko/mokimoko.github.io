@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Tiberian Empire | Moki</title>
     <link rel="stylesheet" href="../../css/style.css">
-    <link rel="stylesheet" href="../../css/tiberian-empire.css">
+    <link rel="stylesheet" href="../../css/tiberian-empire.css?v=downloads-2">
 </head>
 <body class="nav-autohide">
     <!-- Loading Effect -->
@@ -161,18 +161,18 @@
                 </div>
 
                 <!-- Marcel -->
-                <div class="tib-char-card" onclick="toggleCharMenu(this, event)">
-                    <div class="tib-char-portrait has-requirement">
+                <div id="marcel" class="tib-char-card tib-versioned" onclick="toggleCharMenu(this, event)">
+                    <div class="tib-char-portrait">
                         <img src="../../images/misc/tiberian-empire/marcel.jpg" alt="Marcel" loading="lazy">
                         <div class="tib-char-overlay"></div>
                         <div class="tib-char-menu">
-                            <a href="../../downloads/characters/tiberian-empire/Marcel.png" download onclick="event.stopPropagation()">Download Card</a>
+                            <a href="../../downloads/characters/tiberian-empire/Marcel-v1.png" download onclick="event.stopPropagation()">Download Card v1</a>
+                            <div class="tib-v2">
+                                <a href="../../downloads/characters/tiberian-empire/Marcel.png" download="Marcel-v2.png" aria-describedby="marcel-helper" onclick="event.stopPropagation()">Download Card v2</a>
+                                <a class="tib-helper" id="marcel-helper" href="https://github.com/n0vi028/JS-Slash-Runner" target="_blank" rel="noopener" onclick="event.stopPropagation()">Requires Tavern Helper ↗</a>
+                            </div>
                             <a href="https://files.catbox.moe/4y58rt.zip" target="_blank" rel="noopener" onclick="event.stopPropagation()">Download Sprites</a>
                             <a href="https://chub.ai/characters/Mokiikitty/marcel-tiberian-empire-verse-137278b8aa29" target="_blank" rel="noopener" onclick="event.stopPropagation()">Venus Chub Link</a>
-                        </div>
-                        <div class="tib-requirement">
-                            <small>SillyTavern download</small>
-                            <a href="https://github.com/n0vi028/JS-Slash-Runner" target="_blank" rel="noopener" onclick="event.stopPropagation()">Requires Tavern Helper ↗</a>
                         </div>
                     </div>
                     <div class="tib-char-name">Marcel</div>
@@ -181,17 +181,17 @@
                 </div>
 
                 <!-- Ren -->
-                <div class="tib-char-card" onclick="toggleCharMenu(this, event)">
-                    <div class="tib-char-portrait has-requirement">
+                <div id="ren" class="tib-char-card tib-versioned" onclick="toggleCharMenu(this, event)">
+                    <div class="tib-char-portrait">
                         <img src="../../images/misc/tiberian-empire/ren.jpg" alt="Ren" loading="lazy">
                         <div class="tib-char-overlay"></div>
                         <div class="tib-char-menu">
-                            <a href="../../downloads/characters/tiberian-empire/Ren.png" download onclick="event.stopPropagation()">Download Card</a>
+                            <a href="../../downloads/characters/tiberian-empire/Ren-v1.png" download onclick="event.stopPropagation()">Download Card v1</a>
+                            <div class="tib-v2">
+                                <a href="../../downloads/characters/tiberian-empire/Ren.png" download="Ren-v2.png" aria-describedby="ren-helper" onclick="event.stopPropagation()">Download Card v2</a>
+                                <a class="tib-helper" id="ren-helper" href="https://github.com/n0vi028/JS-Slash-Runner" target="_blank" rel="noopener" onclick="event.stopPropagation()">Requires Tavern Helper ↗</a>
+                            </div>
                             <a href="https://files.catbox.moe/strafn.zip" target="_blank" rel="noopener" onclick="event.stopPropagation()">Download Sprites</a>
-                        </div>
-                        <div class="tib-requirement">
-                            <small>SillyTavern download</small>
-                            <a href="https://github.com/n0vi028/JS-Slash-Runner" target="_blank" rel="noopener" onclick="event.stopPropagation()">Requires Tavern Helper ↗</a>
                         </div>
                     </div>
                     <div class="tib-char-name">Ren</div>
@@ -355,6 +355,15 @@
                 document.querySelectorAll('.tib-char-card.menu-open').forEach(c => c.classList.remove('menu-open'));
             }
         });
+
+        function showLinkedDownloads() {
+            const card = document.getElementById(location.hash.slice(1));
+            if (card?.classList.contains('tib-versioned') && !card.classList.contains('menu-open')) {
+                toggleCharMenu(card);
+            }
+        }
+        showLinkedDownloads();
+        window.addEventListener('hashchange', showLinkedDownloads);
 
         // Tooltip edge detection — flip to the left when there's no room on the right
         document.querySelectorAll('.tib-char-card').forEach(card => {
