@@ -4,21 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anomalous Studies Institute | Moki</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300&amp;family=Rajdhani:wght@600;700&amp;display=swap" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="../../css/style.css">
-    <link rel="stylesheet" href="../../css/anomalous-studies-institute.css?v=asi-gallery">
+    <link rel="stylesheet" href="../../css/anomalous-studies-institute.css?v=asi-characters-1">
 </head>
 <body class="nav-autohide">
-    <!-- Loading Effect -->
-    <div id="loader">
-        <div class="loader-line"></div>
-    </div>
-
     <!-- Navigation -->
     <nav id="navbar"></nav>
 
     <!-- Hero Banner -->
     <div class="asi-hero">
-        <img src="../../images/misc/asi/header.webp" alt="Anomalous Studies Institute" width="2172" height="724">
+        <picture>
+            <source media="(max-width: 480px)" srcset="../../images/misc/asi/header-768.webp">
+            <img src="../../images/misc/asi/header-1440.webp"
+                 srcset="../../images/misc/asi/header-768.webp 768w,
+                         ../../images/misc/asi/header-1440.webp 1440w,
+                         ../../images/misc/asi/header.webp 2172w"
+                 sizes="100vw" width="2172" height="724" fetchpriority="high" alt="Anomalous Studies Institute">
+        </picture>
     </div>
 
     <main class="asi-page">
@@ -38,7 +43,11 @@
             <!-- Overview -->
             <div class="asi-intro">
                 <div class="asi-intro-side">
-                    <img src="../../images/misc/asi/kira-intro.webp" alt="Kira smiles at a glowing CRT monitor" width="840" height="840" loading="lazy">
+                    <img src="../../images/misc/asi/kira-intro.webp"
+                         srcset="../../images/misc/asi/kira-intro-420.webp 420w,
+                                 ../../images/misc/asi/kira-intro.webp 840w"
+                         sizes="(max-width: 768px) 280px, clamp(220px, 26vw, 280px)"
+                         alt="Kira smiles at a glowing CRT monitor" width="840" height="840" decoding="async">
                 </div>
                 <div class="asi-overview">
                     <p>
@@ -72,7 +81,7 @@
             <div class="asi-subsection">
                 <a href="../../downloads/characters/asi/ASI - Setting - New Republic.json" download class="asi-lore-card">
                     <div class="asi-lore-portrait">
-                        <img src="../../downloads/characters/asi/ASI_lore.webp" alt="ASI Lorebook" loading="lazy">
+                        <img src="../../images/misc/asi/lorebook-320.webp" alt="ASI Lorebook" width="320" height="320" loading="lazy" decoding="async">
                     </div>
                     <div class="asi-lore-label">Core Setting</div>
                 </a>
@@ -85,23 +94,56 @@
 
             <h2 class="asi-section-title" id="characters">Characters</h2>
             <div class="asi-char-grid">
-                <div class="asi-char-card coming-soon">
-                    <div class="asi-char-portrait">
-                        <span class="asi-char-placeholder-icon" aria-hidden="true">☢</span>
-                        <span class="asi-char-soon-badge">Coming Soon</span>
+                <details id="kira" name="asi-characters" class="asi-char-card asi-versioned">
+                    <summary aria-label="Kira, Kitsune — downloads and links">
+                        <span class="asi-char-portrait">
+                            <img src="../../images/misc/asi/kira.webp" width="400" height="600" alt="" loading="lazy" decoding="async">
+                        </span>
+                        <span class="asi-char-name">Kira</span>
+                        <span class="asi-char-role">Kitsune</span>
+                        <span class="asi-char-desc">&quot;Human lives are fleeting, my dear—we may as well make the quiet hours entertaining.&quot;</span>
+                    </summary>
+                    <div class="asi-char-menu">
+                        <a href="../../downloads/characters/asi/Kira-v1.png" download>Download Card v1</a>
+                        <a href="../../downloads/characters/asi/Kira.png" download="Kira-v2.png" aria-describedby="kira-helper">Download Card v2</a>
+                        <a class="asi-helper" id="kira-helper" href="https://github.com/n0vi028/JS-Slash-Runner" target="_blank" rel="noopener">Requires Tavern Helper ↗</a>
+                        <details class="asi-sprites">
+                            <summary>Download Sprites</summary>
+                            <div>
+                                <a class="sprite-download" href="https://files.catbox.moe/lm9z1f.zip" data-filename="Kira - Default.zip">Default</a>
+                                <a class="sprite-download" href="https://files.catbox.moe/soi5n0.zip" data-filename="Kira - Default Hair Down.zip">Default Hair Down</a>
+                                <a class="sprite-download" href="https://files.catbox.moe/e4ukcy.zip" data-filename="Kira - Facility Standard.zip">Facility Standard</a>
+                                <a class="sprite-download" href="https://files.catbox.moe/5r3xpt.zip" data-filename="Kira - Extravagant Kimono.zip">Extravagant Kimono</a>
+                                <a class="sprite-download" href="https://files.catbox.moe/2tx9si.zip" data-filename="Kira - Fox.zip">Fox</a>
+                            </div>
+                        </details>
+                        <a href="https://janitorai.com/characters/5d23cbcd-7eb7-4ab7-b71f-beb63d1afb48_character-kira-captive-kitsune-asi-verse" target="_blank" rel="noopener">Janitor Link ↗</a>
                     </div>
-                    <div class="asi-char-name">Kira</div>
-                    <div class="asi-char-role">Kitsune</div>
-                </div>
+                </details>
 
-                <div class="asi-char-card coming-soon">
-                    <div class="asi-char-portrait">
-                        <span class="asi-char-placeholder-icon" aria-hidden="true">☢</span>
-                        <span class="asi-char-soon-badge">Coming Soon</span>
+                <details id="theo" name="asi-characters" class="asi-char-card asi-versioned">
+                    <summary aria-label="Theo, Werewolf — downloads and links">
+                        <span class="asi-char-portrait">
+                            <img src="../../images/misc/asi/theo.webp" width="400" height="600" alt="" loading="lazy" decoding="async">
+                        </span>
+                        <span class="asi-char-name">Theo</span>
+                        <span class="asi-char-role">Werewolf</span>
+                        <span class="asi-char-desc">“You can tell the doctor I’m still a fuckin’ werewolf. Can I go out for a smoke now?”</span>
+                    </summary>
+                    <div class="asi-char-menu">
+                        <a href="../../downloads/characters/asi/Theo-v1.png" download>Download Card v1</a>
+                        <a href="../../downloads/characters/asi/Theo.png" download="Theo-v2.png" aria-describedby="theo-helper">Download Card v2</a>
+                        <a class="asi-helper" id="theo-helper" href="https://github.com/n0vi028/JS-Slash-Runner" target="_blank" rel="noopener">Requires Tavern Helper ↗</a>
+                        <details class="asi-sprites">
+                            <summary>Download Sprites</summary>
+                            <div>
+                                <a class="sprite-download" href="https://files.catbox.moe/635h3p.zip" data-filename="Theo - Default.zip">Default</a>
+                                <a class="sprite-download" href="https://files.catbox.moe/ke7n15.zip" data-filename="Theo - Werewolf.zip">Werewolf</a>
+                            </div>
+                        </details>
+                        <a href="https://janitorai.com/characters/c7d626f4-ebc1-4b4e-91e7-19b85c3692c8_character-theo-captive-werewolf-asi-verse" target="_blank" rel="noopener">Janitor Link ↗</a>
                     </div>
-                    <div class="asi-char-name">Theo</div>
-                    <div class="asi-char-role">Werewolf</div>
-                </div>
+                </details>
 
                 <div class="asi-char-card coming-soon">
                     <div class="asi-char-portrait">
@@ -148,7 +190,7 @@
             <h2 class="asi-section-title" id="backgrounds">Backgrounds</h2>
             <div class="asi-subsection">
                 <div class="asi-bg-grid">
-                    <a href="../../downloads/characters/asi/backgrounds/asi_main-research-corridor.png" download class="asi-bg-card" aria-label="Download Main Research Corridor background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_main-research-corridor.jpg" download class="asi-bg-card" aria-label="Download Main Research Corridor background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_main-research-corridor.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -157,7 +199,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_researcher-office.png" download class="asi-bg-card" aria-label="Download Researcher&#x27;s Office background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_researcher-office.jpg" download class="asi-bg-card" aria-label="Download Researcher&#x27;s Office background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_researcher-office.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -166,7 +208,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_medical-exam-room.png" download class="asi-bg-card" aria-label="Download Medical Exam Room background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_medical-exam-room.jpg" download class="asi-bg-card" aria-label="Download Medical Exam Room background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_medical-exam-room.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -175,7 +217,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_containment-cell.png" download class="asi-bg-card" aria-label="Download Containment Cell background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_containment-cell.jpg" download class="asi-bg-card" aria-label="Download Containment Cell background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_containment-cell.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -184,7 +226,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_pool-room-junction.png" download class="asi-bg-card" aria-label="Download Pool Room Junction background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_pool-room-junction.jpg" download class="asi-bg-card" aria-label="Download Pool Room Junction background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_pool-room-junction.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -193,7 +235,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_aquatic-observation-room.png" download class="asi-bg-card" aria-label="Download Aquatic Observation Room background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_aquatic-observation-room.jpg" download class="asi-bg-card" aria-label="Download Aquatic Observation Room background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_aquatic-observation-room.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -202,7 +244,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_aquatic-observation-room_tank_interior.png" download class="asi-bg-card" aria-label="Download Aquatic Tank Interior background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_aquatic-observation-room_tank_interior.jpg" download class="asi-bg-card" aria-label="Download Aquatic Tank Interior background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_aquatic-observation-room_tank_interior.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -211,7 +253,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_aquatic-observation-room_tank_upper-level.png" download class="asi-bg-card" aria-label="Download Aquatic Tank Upper Level background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_aquatic-observation-room_tank_upper-level.jpg" download class="asi-bg-card" aria-label="Download Aquatic Tank Upper Level background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_aquatic-observation-room_tank_upper-level.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -220,7 +262,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_amir-enclosure.png" download class="asi-bg-card" aria-label="Download Amir&#x27;s Enclosure background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_amir-enclosure.jpg" download class="asi-bg-card" aria-label="Download Amir&#x27;s Enclosure background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_amir-enclosure.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -229,7 +271,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_refuge-forest-path_sunshower.png" download class="asi-bg-card" aria-label="Download Refuge Forest Path background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_refuge-forest-path_sunshower.jpg" download class="asi-bg-card" aria-label="Download Refuge Forest Path background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_refuge-forest-path_sunshower.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -238,7 +280,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_kira-house.png" download class="asi-bg-card" aria-label="Download Kira&#x27;s House background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_kira-house.jpg" download class="asi-bg-card" aria-label="Download Kira&#x27;s House background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_kira-house.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -247,7 +289,25 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_spider-cave.png" download class="asi-bg-card" aria-label="Download Spider Cave background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_refuge_theo-territory.jpg" download class="asi-bg-card" aria-label="Download Theo’s Territory background">
+                        <div class="asi-bg-thumb">
+                            <img src="../../images/misc/asi/backgrounds/asi_refuge_theo-territory.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
+                        </div>
+                        <div class="asi-bg-info">
+                            <span class="asi-bg-name">Theo’s Territory</span>
+                            <span class="asi-bg-dl" aria-hidden="true">↓</span>
+                        </div>
+                    </a>
+                    <a href="../../downloads/characters/asi/backgrounds/asi_refuge_deep-woods-night.jpg" download class="asi-bg-card" aria-label="Download Deep Woods at Night background">
+                        <div class="asi-bg-thumb">
+                            <img src="../../images/misc/asi/backgrounds/asi_refuge_deep-woods-night.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
+                        </div>
+                        <div class="asi-bg-info">
+                            <span class="asi-bg-name">Deep Woods at Night</span>
+                            <span class="asi-bg-dl" aria-hidden="true">↓</span>
+                        </div>
+                    </a>
+                    <a href="../../downloads/characters/asi/backgrounds/asi_spider-cave.jpg" download class="asi-bg-card" aria-label="Download Spider Cave background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_spider-cave.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -256,7 +316,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_rocky-clearing.png" download class="asi-bg-card" aria-label="Download Rocky Clearing background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_rocky-clearing.jpg" download class="asi-bg-card" aria-label="Download Rocky Clearing background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_rocky-clearing.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -265,7 +325,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_safe-city-slum_outskirts.png" download class="asi-bg-card" aria-label="Download Safe City Slum Outskirts background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_safe-city-slum_outskirts.jpg" download class="asi-bg-card" aria-label="Download Safe City Slum Outskirts background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_safe-city-slum_outskirts.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -274,7 +334,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_wilds_road.png" download class="asi-bg-card" aria-label="Download Wilds Road background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_wilds_road.jpg" download class="asi-bg-card" aria-label="Download Wilds Road background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_wilds_road.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -283,7 +343,7 @@
                             <span class="asi-bg-dl" aria-hidden="true">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/asi/backgrounds/asi_deep-in-the-wilds.png" download class="asi-bg-card" aria-label="Download Deep in the Wilds background">
+                    <a href="../../downloads/characters/asi/backgrounds/asi_deep-in-the-wilds.jpg" download class="asi-bg-card" aria-label="Download Deep in the Wilds background">
                         <div class="asi-bg-thumb">
                             <img src="../../images/misc/asi/backgrounds/asi_deep-in-the-wilds.webp" alt="" width="560" height="315" loading="lazy" decoding="async">
                         </div>
@@ -305,8 +365,37 @@
     <!-- Back to Top -->
     <button class="back-to-top asi-themed" aria-label="Back to top">↑</button>
 
-    <script src="../../js/main.js"></script>
+    <script defer src="../../js/main.js"></script>
     <script>
+        const cards = document.querySelectorAll('.asi-versioned');
+        function showLinkedCard() {
+            const target = document.getElementById(location.hash.slice(1));
+            if (target?.matches('.asi-versioned')) target.open = true;
+        }
+        showLinkedCard();
+        window.addEventListener('hashchange', showLinkedCard);
+        cards.forEach(card => {
+            const positionTip = () => {
+                card.classList.toggle('flip-tip', card.getBoundingClientRect().right + 268 > innerWidth);
+            };
+            card.addEventListener('mouseenter', positionTip);
+            card.addEventListener('focusin', positionTip);
+            card.addEventListener('toggle', () => {
+                if (!card.open) card.querySelector('.asi-sprites').open = false;
+            });
+            card.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    card.open = false;
+                    card.querySelector('summary').focus();
+                }
+            });
+        });
+        document.addEventListener('click', event => {
+            if (!event.target.closest('.asi-versioned')) {
+                cards.forEach(card => { card.open = false; });
+            }
+        });
+
         // Back to top
         const backToTop = document.querySelector('.back-to-top');
         if (backToTop) {

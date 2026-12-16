@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
-
 /* ── ASI Theme Variables ────────────────────────── */
 :root {
     --asi-bg: #0a0b0d;
@@ -35,6 +33,27 @@
     width: 100%;
     height: auto;
     display: block;
+}
+
+/* A short scan across the banner leaves the page usable immediately. */
+@media (prefers-reduced-motion: no-preference) {
+    .asi-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        background: var(--asi-warn);
+        z-index: 1;
+        transform-origin: left;
+        opacity: 0;
+        animation: asi-scan 420ms ease-out;
+    }
+}
+
+@keyframes asi-scan {
+    from { transform: scaleX(0); opacity: 1; }
+    70% { transform: scaleX(1); opacity: 1; }
+    to { transform: scaleX(1); opacity: 0; }
 }
 
 .asi-hero::after {
@@ -242,6 +261,7 @@
 .asi-char-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 200px));
+    align-items: start;
     gap: 1.5rem;
 }
 
@@ -327,65 +347,102 @@
 }
 
 /* ── Character Context Menu (in-place unfold) ───── */
-.asi-char-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(8, 9, 11, 0.72);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-    z-index: 2;
+.asi-versioned {
+    min-width: 0;
+    scroll-margin-top: 6rem;
 }
 
-.asi-char-card.menu-open .asi-char-overlay {
-    opacity: 1;
+.asi-versioned summary {
+    cursor: pointer;
+    list-style: none;
 }
+
+.asi-versioned summary::-webkit-details-marker { display: none; }
+
+.asi-versioned > summary,
+.asi-versioned .asi-char-portrait,
+.asi-versioned .asi-char-name,
+.asi-versioned .asi-char-role {
+    display: block;
+}
+
+.asi-versioned > summary::after {
+    content: '+';
+    position: absolute;
+    right: 0.8rem;
+    bottom: 0.85rem;
+    font: 600 1.3rem/1 var(--asi-font-display);
+    color: var(--asi-warn);
+}
+
+.asi-versioned[open] > summary::after { content: '×'; }
+.asi-versioned[open] { border-color: var(--asi-olive); }
+.asi-versioned :focus-visible { outline: 2px solid var(--asi-warn); outline-offset: -2px; }
 
 .asi-char-menu {
     position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 3;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0.6rem 0.55rem;
-    pointer-events: none;
+    inset: 0 0 auto;
+    aspect-ratio: 2 / 3;
+    box-sizing: border-box;
+    padding: 0.6rem 0.45rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    background: rgba(8, 9, 11, 0.88);
+    cursor: default;
+    font: 400 0.85rem/1.28 var(--asi-font-body);
 }
 
-.asi-char-card.menu-open .asi-char-menu {
-    pointer-events: auto;
-}
-
-.asi-char-menu a {
+.asi-char-menu a,
+.asi-sprites summary {
     display: block;
-    padding: 0.4rem 0.55rem;
-    text-decoration: none;
+    padding: 0.42rem;
     color: var(--asi-cold-white);
-    font-family: var(--asi-font-body);
-    font-size: 0.78rem;
-    letter-spacing: 0.3px;
-    white-space: nowrap;
-    border-radius: 3px;
-    opacity: 0;
-    transform: translateY(-3px);
-    transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+    text-decoration: none;
 }
 
-.asi-char-menu a:hover {
-    background: var(--asi-olive-glow);
+.asi-char-menu a:hover,
+.asi-sprites summary:hover {
     color: #fff;
+    background: var(--asi-olive-glow);
 }
 
-.asi-char-card.menu-open .asi-char-menu a {
-    opacity: 1;
-    transform: translateY(0);
+.asi-char-menu .asi-helper,
+.asi-char-menu .sprite-download {
+    font-size: 0.78rem;
+    color: #e1bc86;
+    padding-block: 0.26rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-.asi-char-card.menu-open .asi-char-menu a:nth-child(2) { transition-delay: 0.05s; }
-.asi-char-card.menu-open .asi-char-menu a:nth-child(3) { transition-delay: 0.10s; }
-.asi-char-card.menu-open .asi-char-menu a:nth-child(4) { transition-delay: 0.15s; }
-.asi-char-card.menu-open .asi-char-menu a:nth-child(5) { transition-delay: 0.20s; }
+.asi-char-menu .asi-helper { padding-top: 0; }
+.asi-char-menu .sprite-download { padding-left: 1rem; }
+.asi-sprites summary::after { content: ' ▾'; color: var(--asi-warn); }
+.asi-sprites[open] summary::after { content: ' ▴'; }
+
+@media (max-width: 480px) {
+    .asi-char-grid { gap: 0.85rem; }
+    /* Let the open menu grow with its contents on narrow screens. */
+    .asi-versioned[open] { isolation: isolate; }
+    .asi-versioned[open] .asi-char-portrait {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        z-index: -1;
+    }
+    .asi-versioned[open] > summary { background: rgba(8, 9, 11, 0.84); }
+    .asi-versioned[open] > summary::after { top: 0.85rem; bottom: auto; }
+    .asi-char-menu {
+        position: relative;
+        aspect-ratio: auto;
+        padding: 0.35rem;
+        font-size: 0.8rem;
+        border-top: 1px solid var(--asi-olive-dim);
+    }
+    .asi-char-menu a, .asi-sprites summary { padding-block: 0.55rem; }
+    .asi-char-menu .sprite-download { padding-block: 0.47rem; }
+    .asi-char-menu .sprite-download { padding-left: 0.65rem; }
+}
 
 /* ── Character Hover Tooltip ────────────────────── */
 .asi-char-desc {
@@ -443,7 +500,7 @@
     transform: translateX(0);
 }
 
-.asi-char-card.menu-open .asi-char-desc {
+.asi-char-card[open] .asi-char-desc {
     opacity: 0 !important;
     visibility: hidden !important;
 }
@@ -564,7 +621,7 @@
     }
 
     .asi-jump-nav {
-        gap: 1.2rem;
+        gap: 0.75rem 1.2rem;
     }
 
     .asi-intro {

@@ -4,21 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Tiberian Empire | Moki</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&amp;family=Crimson+Text:ital,wght@0,400;0,600;1,400&amp;display=swap" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="../../css/style.css">
-    <link rel="stylesheet" href="../../css/tiberian-empire.css?v=sprite-sets-1">
+    <link rel="stylesheet" href="../../css/tiberian-empire.css?v=territories-1">
 </head>
 <body class="nav-autohide">
-    <!-- Loading Effect -->
-    <div id="loader">
-        <div class="loader-line"></div>
-    </div>
-
     <!-- Navigation -->
     <nav id="navbar"></nav>
 
     <!-- Hero Banner -->
     <div class="tib-hero">
-        <img src="../../images/misc/tiberian-empire/header.png" alt="The Tiberian Empire">
+        <picture>
+            <source media="(max-width: 480px)" srcset="../../images/misc/tiberian-empire/header-768.webp">
+            <img src="../../images/misc/tiberian-empire/header-1440.webp"
+                 srcset="../../images/misc/tiberian-empire/header-768.webp 768w,
+                         ../../images/misc/tiberian-empire/header-1440.webp 1440w,
+                         ../../images/misc/tiberian-empire/header-2172.webp 2172w"
+                 sizes="100vw" width="2172" height="724" fetchpriority="high" alt="The Tiberian Empire">
+        </picture>
     </div>
 
     <main class="tiber-page">
@@ -40,7 +45,7 @@
             <!-- Overview -->
             <div class="tib-intro" id="overview">
                 <div class="tib-intro-side">
-                    <img src="../../images/misc/tiberian-empire/side.png" alt="Gold foil illustration of Cairos" loading="lazy">
+                    <img src="../../images/misc/tiberian-empire/cairos.webp" width="640" height="960" alt="Gold foil illustration of Cairos" loading="lazy" decoding="async">
                 </div>
                 <div class="tib-overview">
                     <p>
@@ -71,54 +76,59 @@
             <div class="tib-divider">
                 <span class="tib-divider-icon">✦</span>
             </div>
+        </div>
 
-            <a class="tib-map" href="../../images/misc/tiberian-empire/empire-map.jpg">
-                <img src="../../images/misc/tiberian-empire/empire-map.jpg"
-                     alt="Map of the Tiberian Empire and Urh, with a Kilgarrow Sound inset"
-                     width="1536" height="1024" loading="lazy" decoding="async">
-            </a>
-
-            <h2 class="tib-section-title" id="territories">The Six Territories</h2>
-            <div class="tib-territory-grid">
-
-                <div class="tib-territory-card">
-                    <div class="tib-territory-name">Dunhallow</div>
-                    <div class="tib-territory-tag">The frozen north</div>
-                    <div class="tib-territory-desc">Harsh, remote, and fiercely honor-bound. The last to bend the knee, ruled still by its old line. Its shamans keep the oldest memory &mdash; and raise the alarm no one heeds.</div>
+        <section class="tib-territories" aria-labelledby="territories">
+            <img class="tib-chart" src="../../images/misc/tiberian-empire/territories.webp"
+                 width="1942" height="809" alt="" loading="lazy" decoding="async">
+            <div class="tib-content">
+                <div class="tib-territories-heading">
+                    <h2 class="tib-section-title" id="territories">The Six Territories</h2>
+                    <a href="../../images/misc/tiberian-empire/empire-map.jpg">View map <span aria-hidden="true">↗</span></a>
                 </div>
+                <div class="tib-territory-grid">
 
-                <div class="tib-territory-card">
-                    <div class="tib-territory-name">Kingsward</div>
-                    <div class="tib-territory-tag">The capital, seat of Aventine</div>
-                    <div class="tib-territory-desc">The imperial heart and the most treacherous ground in the empire. The emperor rules here directly, and at court everyone watches everyone.</div>
+                    <div class="tib-territory-card">
+                        <div class="tib-territory-name">Dunhallow</div>
+                        <div class="tib-territory-tag">The frozen north</div>
+                        <div class="tib-territory-desc">Harsh, remote, and fiercely honor-bound. The last to bend the knee, ruled still by its old line. Its shamans keep the oldest memory &mdash; and raise the alarm no one heeds.</div>
+                    </div>
+
+                    <div class="tib-territory-card">
+                        <div class="tib-territory-name">Kingsward</div>
+                        <div class="tib-territory-tag">The capital, seat of Aventine</div>
+                        <div class="tib-territory-desc">The imperial heart and the most treacherous ground in the empire. The emperor rules here directly, and at court everyone watches everyone.</div>
+                    </div>
+
+                    <div class="tib-territory-card">
+                        <div class="tib-territory-name">Gallemere</div>
+                        <div class="tib-territory-tag">Dealmakers and diplomats</div>
+                        <div class="tib-territory-desc">Not the richest or strongest, but the most politically nimble. Home of the Queen and the Silver Knight, and the philosophy of cleverness over brute force.</div>
+                    </div>
+
+                    <div class="tib-territory-card">
+                        <div class="tib-territory-name">Lissane</div>
+                        <div class="tib-territory-tag">Trade and wealth</div>
+                        <div class="tib-territory-desc">Ports, rivers, and agricultural riches that feed and fund the empire. Marriages here are financial mergers, and Lissane funds whoever sits the throne.</div>
+                    </div>
+
+                    <div class="tib-territory-card">
+                        <div class="tib-territory-name">Guardia</div>
+                        <div class="tib-territory-tag">The martial border</div>
+                        <div class="tib-territory-desc">Loyal, practical, and built on military service. It produces career soldiers, bears the brunt of foreign wars, and quietly resents bleeding so Lissane grows fat.</div>
+                    </div>
+
+                    <div class="tib-territory-card">
+                        <div class="tib-territory-name">Ballyrath</div>
+                        <div class="tib-territory-tag">The forgotten coast</div>
+                        <div class="tib-territory-desc">Poor, warm, and easygoing &mdash; the empire leaves it alone because there is nothing worth taking. The most socially relaxed corner of the realm, and tougher in a scrap than anyone expects.</div>
+                    </div>
+
                 </div>
-
-                <div class="tib-territory-card">
-                    <div class="tib-territory-name">Gallemere</div>
-                    <div class="tib-territory-tag">Dealmakers and diplomats</div>
-                    <div class="tib-territory-desc">Not the richest or strongest, but the most politically nimble. Home of the Queen and the Silver Knight, and the philosophy of cleverness over brute force.</div>
-                </div>
-
-                <div class="tib-territory-card">
-                    <div class="tib-territory-name">Lissane</div>
-                    <div class="tib-territory-tag">Trade and wealth</div>
-                    <div class="tib-territory-desc">Ports, rivers, and agricultural riches that feed and fund the empire. Marriages here are financial mergers, and Lissane funds whoever sits the throne.</div>
-                </div>
-
-                <div class="tib-territory-card">
-                    <div class="tib-territory-name">Guardia</div>
-                    <div class="tib-territory-tag">The martial border</div>
-                    <div class="tib-territory-desc">Loyal, practical, and built on military service. It produces career soldiers, bears the brunt of foreign wars, and quietly resents bleeding so Lissane grows fat.</div>
-                </div>
-
-                <div class="tib-territory-card">
-                    <div class="tib-territory-name">Ballyrath</div>
-                    <div class="tib-territory-tag">The forgotten coast</div>
-                    <div class="tib-territory-desc">Poor, warm, and easygoing &mdash; the empire leaves it alone because there is nothing worth taking. The most socially relaxed corner of the realm, and tougher in a scrap than anyone expects.</div>
-                </div>
-
             </div>
+        </section>
 
+        <div class="tib-content">
             <!-- ═══ Lorebook ═══ -->
             <div class="tib-divider">
                 <span class="tib-divider-icon">✦</span>
@@ -128,7 +138,7 @@
             <div class="tib-subsection">
                 <a href="../../downloads/characters/tiberian-empire/Tiber - Setting - Tiberian Empire.json" download class="tib-lore-card">
                     <div class="tib-lore-portrait">
-                        <img src="../../downloads/characters/tiberian-empire/Tiber_lore.png" alt="Tiberian Empire Lorebook" loading="lazy">
+                        <img src="../../images/misc/tiberian-empire/lorebook.webp" width="320" height="320" alt="Tiberian Empire Lorebook" loading="lazy" decoding="async">
                     </div>
                     <div class="tib-lore-label">Core Setting</div>
                 </a>
@@ -147,7 +157,7 @@
                 <!-- Border Unit -->
                 <div class="tib-char-card" onclick="toggleCharMenu(this, event)">
                     <div class="tib-char-portrait">
-                        <img src="../../images/misc/tiberian-empire/border-unit.jpg" alt="Border Unit" loading="lazy">
+                        <img src="../../images/misc/tiberian-empire/border-unit.webp" width="480" height="720" alt="Border Unit" loading="lazy" decoding="async">
                         <div class="tib-char-overlay"></div>
                         <div class="tib-char-menu">
                             <a href="../../downloads/characters/tiberian-empire/Border Unit.png" download onclick="event.stopPropagation()">Download Card</a>
@@ -163,7 +173,7 @@
                 <!-- Marcel -->
                 <div id="marcel" class="tib-char-card tib-versioned" onclick="toggleCharMenu(this, event)">
                     <div class="tib-char-portrait">
-                        <img src="../../images/misc/tiberian-empire/marcel.jpg" alt="Marcel" loading="lazy">
+                        <img src="../../images/misc/tiberian-empire/marcel.webp" width="480" height="720" alt="Marcel" loading="lazy" decoding="async">
                         <div class="tib-char-overlay"></div>
                         <div class="tib-char-menu">
                             <a href="../../downloads/characters/tiberian-empire/Marcel-v1.png" download onclick="event.stopPropagation()">Download Card v1</a>
@@ -189,7 +199,7 @@
                 <!-- Ren -->
                 <div id="ren" class="tib-char-card tib-versioned" onclick="toggleCharMenu(this, event)">
                     <div class="tib-char-portrait">
-                        <img src="../../images/misc/tiberian-empire/ren.jpg" alt="Ren" loading="lazy">
+                        <img src="../../images/misc/tiberian-empire/ren.jpg" width="400" height="600" alt="Ren" loading="lazy" decoding="async">
                         <div class="tib-char-overlay"></div>
                         <div class="tib-char-menu">
                             <a href="../../downloads/characters/tiberian-empire/Ren-v1.png" download onclick="event.stopPropagation()">Download Card v1</a>
@@ -214,7 +224,7 @@
                 <!-- Alec -->
                 <div id="alec" class="tib-char-card tib-versioned" onclick="toggleCharMenu(this, event)">
                     <div class="tib-char-portrait">
-                        <img src="../../images/misc/tiberian-empire/alec.jpg" alt="Alec" loading="lazy">
+                        <img src="../../images/misc/tiberian-empire/alec.jpg" width="400" height="600" alt="Alec" loading="lazy" decoding="async">
                         <div class="tib-char-overlay"></div>
                         <div class="tib-char-menu">
                             <a href="../../downloads/characters/tiberian-empire/Alec-v1.png" download onclick="event.stopPropagation()">Download Card v1</a>
@@ -229,6 +239,8 @@
                                 <a class="sprite-download" href="https://files.catbox.moe/c281gw.zip" data-filename="Alec - Casual.zip">Casual</a>
                                 <a class="sprite-download" href="https://files.catbox.moe/ac4b0f.zip" data-filename="Alec - Fort Cael.zip">Fort Cael</a>
                             </details>
+                            <a href="https://chub.ai/characters/Mokiikitty/alec-tully-tiberian-empire-ff75b90baeb4" target="_blank" rel="noopener" onclick="event.stopPropagation()">Venus Chub Link</a>
+                            <a href="https://janitorai.com/characters/945df462-2444-45c2-be44-27ba9fb582f3" target="_blank" rel="noopener" onclick="event.stopPropagation()">Janitor Link</a>
                         </div>
                     </div>
                     <div class="tib-char-name">Alec</div>
@@ -246,117 +258,162 @@
             <h2 class="tib-section-title" id="backgrounds">Backgrounds</h2>
             <div class="tib-subsection">
                 <div class="tib-bg-grid">
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_kilgarrow-sound.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_kilgarrow-sound.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_kilgarrow-sound.webp" alt="Kilgarrow Sound" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_kilgarrow-sound.webp" alt="Kilgarrow Sound" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Kilgarrow Sound</span>
                             <span class="tib-bg-dl">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_kilgarrow-sound_water.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_ancient-harbor.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_kilgarrow-sound_water.webp" alt="Kilgarrow Sound – Water" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_ancient-harbor.webp" alt="Ancient Harbor" loading="lazy" decoding="async">
+                        </div>
+                        <div class="tib-bg-info">
+                            <span class="tib-bg-name">Ancient Harbor</span>
+                            <span class="tib-bg-dl">↓</span>
+                        </div>
+                    </a>
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_alec-hideaway.jpg" download class="tib-bg-card">
+                        <div class="tib-bg-thumb">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_alec-hideaway.webp" alt="Alec’s Hideaway" loading="lazy" decoding="async">
+                        </div>
+                        <div class="tib-bg-info">
+                            <span class="tib-bg-name">Alec’s Hideaway</span>
+                            <span class="tib-bg-dl">↓</span>
+                        </div>
+                    </a>
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_kilgarrow-sound_water.jpg" download class="tib-bg-card">
+                        <div class="tib-bg-thumb">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_kilgarrow-sound_water.webp" alt="Kilgarrow Sound – Water" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Kilgarrow Sound – Water</span>
                             <span class="tib-bg-dl">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_kilgarrow-sound_out-to-sea.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_kilgarrow-sound_out-to-sea.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_kilgarrow-sound_out-to-sea.webp" alt="Kilgarrow Sound – Out to Sea" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_kilgarrow-sound_out-to-sea.webp" alt="Kilgarrow Sound – Out to Sea" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Kilgarrow Sound – Out to Sea</span>
                             <span class="tib-bg-dl">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_deserted-island.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_deserted-island.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_deserted-island.webp" alt="Deserted Island" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_deserted-island.webp" alt="Deserted Island" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Deserted Island</span>
                             <span class="tib-bg-dl">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_fort-cael_main-gate.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_fort-cael_main-gate.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_fort-cael_main-gate.webp" alt="Fort Cael – Main Gate" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_fort-cael_main-gate.webp" alt="Fort Cael – Main Gate" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Fort Cael – Main Gate</span>
                             <span class="tib-bg-dl">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_fort-cael_barracks.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_fort-cael_barracks.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_fort-cael_barracks.webp" alt="Fort Cael – Barracks" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_fort-cael_barracks.webp" alt="Fort Cael – Barracks" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Fort Cael – Barracks</span>
                             <span class="tib-bg-dl">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_lissane_street-view.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_lissane_street-view.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_lissane_street-view.webp" alt="Lissane – Street View" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_lissane_street-view.webp" alt="Lissane – Street View" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Lissane – Street View</span>
                             <span class="tib-bg-dl">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_lissane_darroway-family-home_exterior.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_lissane_harbor-view.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_lissane_darroway-family-home_exterior.webp" alt="Lissane – Darroway Family Home – Exterior" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_lissane_harbor-view.webp" alt="Lissane – Harbor View" loading="lazy" decoding="async">
+                        </div>
+                        <div class="tib-bg-info">
+                            <span class="tib-bg-name">Lissane – Harbor View</span>
+                            <span class="tib-bg-dl">↓</span>
+                        </div>
+                    </a>
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_lissane_darroway-family-home_exterior.jpg" download class="tib-bg-card">
+                        <div class="tib-bg-thumb">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_lissane_darroway-family-home_exterior.webp" alt="Lissane – Darroway Family Home – Exterior" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Lissane – Darroway Family Home – Exterior</span>
                             <span class="tib-bg-dl">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_lissane_darroway-family-home_interior.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_lissane_darroway-family-home_interior.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_lissane_darroway-family-home_interior.webp" alt="Lissane – Darroway Family Home – Interior" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_lissane_darroway-family-home_interior.webp" alt="Lissane – Darroway Family Home – Interior" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Lissane – Darroway Family Home – Interior</span>
                             <span class="tib-bg-dl">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_temple-of-cairos_courtyard.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_lissane_watchtower-salon.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_temple-of-cairos_courtyard.webp" alt="Temple of Cairos – Courtyard" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_lissane_watchtower-salon.webp" alt="Marcel’s Watchtower Salon" loading="lazy" decoding="async">
+                        </div>
+                        <div class="tib-bg-info">
+                            <span class="tib-bg-name">Marcel’s Watchtower Salon</span>
+                            <span class="tib-bg-dl">↓</span>
+                        </div>
+                    </a>
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_gardens.jpg" download class="tib-bg-card">
+                        <div class="tib-bg-thumb">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_gardens.webp" alt="Gardens" loading="lazy" decoding="async">
+                        </div>
+                        <div class="tib-bg-info">
+                            <span class="tib-bg-name">Gardens</span>
+                            <span class="tib-bg-dl">↓</span>
+                        </div>
+                    </a>
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_temple-of-cairos_courtyard.jpg" download class="tib-bg-card">
+                        <div class="tib-bg-thumb">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_temple-of-cairos_courtyard.webp" alt="Temple of Cairos – Courtyard" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Temple of Cairos – Courtyard</span>
                             <span class="tib-bg-dl">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_temple-of-cairos_interior.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_temple-of-cairos_interior.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_temple-of-cairos_interior.webp" alt="Temple of Cairos – Interior" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_temple-of-cairos_interior.webp" alt="Temple of Cairos – Interior" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Temple of Cairos – Interior</span>
                             <span class="tib-bg-dl">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_inn-room.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_inn-room.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_inn-room.webp" alt="Inn Room" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_inn-room.webp" alt="Inn Room" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Inn Room</span>
                             <span class="tib-bg-dl">↓</span>
                         </div>
                     </a>
-                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_tully-girl.png" download class="tib-bg-card">
+                    <a href="../../downloads/characters/tiberian-empire/backgrounds/tiber_tully-girl.jpg" download class="tib-bg-card">
                         <div class="tib-bg-thumb">
-                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_tully-girl.webp" alt="Tully Girl" loading="lazy">
+                            <img src="../../images/misc/tiberian-empire/backgrounds/tiber_tully-girl.webp" alt="Tully Girl" loading="lazy" decoding="async">
                         </div>
                         <div class="tib-bg-info">
                             <span class="tib-bg-name">Tully Girl</span>
@@ -377,7 +434,7 @@
     <!-- Back to Top -->
     <button class="back-to-top tib-themed" aria-label="Back to top">↑</button>
 
-    <script src="../../js/main.js?v=sprite-sets-1"></script>
+    <script src="../../js/main.js"></script>
     <script>
         function closeCharMenus() {
             document.querySelectorAll('.tib-char-card.menu-open').forEach(card => {

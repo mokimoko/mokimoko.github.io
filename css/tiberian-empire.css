@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel:wght@400;500;600;700;800&display=swap');
-
 /* ── Tiberian Empire Theme Variables ────────────── */
 :root {
     --tib-bg: #0c0a07;
@@ -16,6 +14,27 @@
     --tib-glass: rgba(184, 154, 94, 0.025);
     --tib-font-display: 'Cinzel', serif;
     --tib-font-serif: 'Crimson Text', serif;
+}
+
+/* Keep the gold entrance line without hiding the page or blocking taps. */
+@media (prefers-reduced-motion: no-preference) {
+    .tib-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        background: var(--tib-gold-bright);
+        z-index: 1;
+        transform-origin: left;
+        opacity: 0;
+        animation: tib-arrive 420ms ease-out;
+    }
+}
+
+@keyframes tib-arrive {
+    from { transform: scaleX(0); opacity: 1; }
+    70% { transform: scaleX(1); opacity: 1; }
+    to { transform: scaleX(1); opacity: 0; }
 }
 
 /* ── Page Base ──────────────────────────────────── */
@@ -190,16 +209,61 @@
     letter-spacing: 2px;
 }
 
-.tib-map {
-    display: block;
-    max-width: 52rem;
-    margin: 0 auto 2rem;
+/* The chart fades into the page between the two gold dividers. */
+.tib-content:first-child { padding-bottom: 0; }
+.tib-content:first-child > .tib-divider:last-child { margin-bottom: 0; }
+.tib-territories + .tib-content { padding-top: 0; }
+.tib-territories + .tib-content > .tib-divider:first-child { margin-top: 0; }
+
+.tib-territories {
+    position: relative;
+    isolation: isolate;
 }
 
-.tib-map img {
-    display: block;
+.tib-chart {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.62;
+    pointer-events: none;
+    mask-image: linear-gradient(transparent, black 20% 80%, transparent);
+}
+
+.tib-territories .tib-content {
+    padding-block: clamp(3rem, 6vw, 6.5rem);
+    background: linear-gradient(90deg, transparent, rgb(12 10 7 / 68%) 6% 94%, transparent);
+    text-shadow: 0 1px 3px var(--tib-bg);
+}
+
+.tib-territories-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-bottom: 2rem;
+}
+
+.tib-territories-heading .tib-section-title {
+    margin: 0;
+}
+
+.tib-territories-heading a {
+    color: var(--tib-gold-bright);
+    font-family: var(--tib-font-display);
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-decoration-color: var(--tib-gold-dim);
+    text-underline-offset: 0.35em;
+    padding-block: 0.5rem;
+}
+
+.tib-territories-heading a:is(:hover, :focus-visible) {
+    color: var(--tib-parchment);
+    text-decoration-color: currentColor;
 }
 
 /* ── Section Headers ────────────────────────────── */
@@ -253,7 +317,7 @@
     font-family: var(--tib-font-serif);
     font-size: 0.82rem;
     font-style: italic;
-    color: var(--tib-muted);
+    color: #b7a17b;
     margin-bottom: 0.6rem;
 }
 
@@ -262,7 +326,7 @@
     font-size: 0.92rem;
     line-height: 1.65;
     color: var(--tib-parchment);
-    opacity: 0.72;
+    opacity: 0.9;
 }
 
 /* ── Lorebook Card ──────────────────────────────── */
@@ -674,6 +738,15 @@
 
     .tib-char-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tib-chart {
+        object-position: 54% center;
+        opacity: 0.24;
+    }
+
+    .tib-territories .tib-content {
+        background: none;
     }
 
     .tib-territory-grid {
