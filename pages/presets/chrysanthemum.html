@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chrysanthemum 2.0.0 | Moki</title>
+    <title>Chrysanthemum 3.0.0 | Moki</title>
     <link rel="stylesheet" href="../../css/style.css">
     <style>
         /* ── Page Layout ────────────────────────────── */
@@ -335,7 +335,7 @@
             </div>
             <div class="preset-hero-meta">
                 <div class="preset-eyebrow">SillyTavern Preset</div>
-                <h1>Chrysanthemum 2.0.0</h1>
+                <h1>Chrysanthemum 3.0.0</h1>
                 <div class="tagline">A simpler sibling to White Lotus, built for one-on-one RP and characters with agendas of their own.</div>
                 <div class="divider"></div>
             </div>
@@ -346,12 +346,12 @@
             <div class="download-bar">
                 <div class="download-info">
                     <div class="file-name">chrysanthemum-latest.json</div>
-                    <div class="file-meta">v2.0.0 &nbsp;·&nbsp; Latest &nbsp;·&nbsp; SillyTavern Preset &nbsp;·&nbsp; JSON</div>
+                    <div class="file-meta">v3.0.0 &nbsp;·&nbsp; Latest &nbsp;·&nbsp; SillyTavern Preset &nbsp;·&nbsp; JSON</div>
                 </div>
                 <a href="../../downloads/presets/chrysanthemum-latest.json" download class="btn" style="margin-top:0;">Download</a>
             </div>
             <div class="older-versions">
-                <a href="chrysanthemum-changelog.html">Changelog</a> &nbsp;|&nbsp; Previous: <a href="../../downloads/presets/Chrysanthemum%20%5B1.0.0%5D.json" download>v1.0.0</a>
+                <a href="chrysanthemum-changelog.html">Changelog</a> &nbsp;|&nbsp; Previous: <a href="../../downloads/presets/Chrysanthemum%20%5B2.0.0%5D.json" download>v2.0.0</a> · <a href="../../downloads/presets/Chrysanthemum%20%5B1.0.0%5D.json" download>v1.0.0</a>
             </div>
         </div>
 
@@ -362,10 +362,10 @@
                 Chrysanthemum is an alternative to my <a href="white-lotus.html">White Lotus</a> preset. I liked how White Lotus was structured, but I wanted something simpler — so this is that. Same general goal, less machinery.
             </p>
             <p>
-                2.0 switches from markdown to XML and puts most of the character instructions in a <strong>Contract</strong>. The focus is on characters behaving like people: having their own priorities, getting things wrong, keeping things to themselves, and doing something besides waiting for {{user}} to tell them what happens next.
+                Most of the character instructions live in the <strong>Contract</strong>. Characters have their own priorities, get things wrong, and keep things to themselves. If you write that your persona is secretly hoping someone will stop them at the door, the other character still needs a reason to figure that out.
             </p>
             <p>
-                It doesn't prescribe a particular author's style. By default, narration is third person, past tense, limited to what {{user}} can perceive, with a tone suited to the POV character. It's still built for one-on-one roleplay, and it doesn't require the Experimental Macro Engine.
+                It doesn't prescribe a particular author's style. By default, narration is third person, past tense, with a tone suited to the POV character. It's still built for one-on-one roleplay, and it doesn't require the Experimental Macro Engine.
             </p>
         </div>
 
@@ -386,13 +386,16 @@
             <div class="feature-group">
                 <div class="feature-group-title">The Toggles</div>
                 <p>
-                    <strong>NSFW On</strong> adds the explicit-content instructions. <strong>Write for User</strong> lets the model write {{user}}'s actions, thoughts, and dialogue too; leave it off if you're playing your own persona. This replaces the old User Autonomy switch, so the direction is reversed: turn this one <em>on</em> to hand over control.
+                    <strong>Write for User</strong> is off by default so you can play your own persona. Turn it on if you want to direct the scene and have the model write both sides, including {{user}}'s thoughts and dialogue.
                 </p>
                 <p>
                     <strong>Length</strong> has Short (at most one paragraph), Average (2–4 paragraphs), Long (7–10), and Flexible (whatever the scene needs). Average is selected in the download. Enable only ONE length option at a time — turn off the current one before choosing another.
                 </p>
                 <p>
-                    <strong>Guidance</strong> contains prose examples to steer the model away from common annoyances. Turn it off if you'd rather save those tokens. There's also an optional <strong>Jailbreak</strong>, originally made for MiMo 2.5; I can't promise the same results on other models. YMMV.
+                    <strong>Bad Bad Stop</strong> is new in 3.0. If something keeps “flickering” across everybody's face or every pause has to “hang in the air,” try turning it on. It also asks the model to ease up on repetition, sentence fragments, and explaining the subtext. <strong>Guidance</strong> gives the model prose examples. Both are off by default.
+                </p>
+                <p>
+                    <strong>NSFW On</strong> and <strong>Jailbreak</strong> are enabled in the download. You can switch either one off in Prompt Manager.
                 </p>
             </div>
 
@@ -407,11 +410,11 @@
         <!-- Models / Parameters -->
         <div class="models-block">
             <div class="section-label">Models / Parameters</div>
-            <p class="models-note">I primarily use Kimi, GLM, and MiMo, so those are the model families this was tested on. These are the settings saved in the download; adjust them for your model and context needs.</p>
+            <p class="models-note">The download leaves your provider and model selections alone. Adjust these starting values to suit your model.</p>
             <div class="model-row">
                 <div class="model-name">Included Settings</div>
                 <div class="model-params">
-                    Temperature <span>1</span> &nbsp;·&nbsp; Top P <span>0.95</span> &nbsp;·&nbsp; Top K <span>40</span><br>
+                    Temperature <span>1</span> &nbsp;·&nbsp; Top P <span>1</span> &nbsp;·&nbsp; Top K <span>0</span> &nbsp;·&nbsp; Min P <span>0</span><br>
                     Context <span>50,000</span> &nbsp;·&nbsp; Max response <span>5,000 tokens</span>
                 </div>
             </div>
@@ -421,7 +424,7 @@
         <div class="howto-block">
             <div class="section-label">How To Use</div>
             <ol class="howto-list">
-                <li><span class="step-num">01</span><span>Download the JSON and import it as a Chat Completion preset in SillyTavern.</span></li>
+                <li><span class="step-num">01</span><span>Import the JSON as a Chat Completion preset in SillyTavern. With the <a href="../utilities.html">White Lotus extension</a> 0.7.3, you can also click the panel title and install Chrysanthemum alongside 2.0.0.</span></li>
                 <li><span class="step-num">02</span><span>Check your model and context settings, then choose a length and the options you want.</span></li>
                 <li><span class="step-num">03</span><span>Leave Write for User off to keep control of your persona. Load your character and go.</span></li>
             </ol>
