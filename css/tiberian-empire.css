@@ -544,6 +544,23 @@
     box-sizing: border-box;
 }
 
+.tib-char-menu .tib-card-file small,
+.tib-char-menu .tib-card-helper {
+    color: var(--tib-gold-bright);
+    font-size: 0.76rem;
+    letter-spacing: 0;
+    white-space: normal;
+}
+
+.tib-char-menu .tib-card-file small {
+    display: block;
+}
+
+.tib-char-menu .tib-card-helper {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .tib-sprites summary {
     cursor: pointer;
     list-style: none;
