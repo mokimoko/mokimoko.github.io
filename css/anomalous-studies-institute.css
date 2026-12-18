@@ -386,11 +386,25 @@
     box-sizing: border-box;
     padding: 0.6rem 0.45rem;
     overflow-y: auto;
+    min-height: 0;
     scrollbar-width: thin;
+    scrollbar-color: rgba(178, 178, 178, .55) transparent;
     background: rgba(8, 9, 11, 0.88);
     cursor: default;
     font: 400 0.85rem/1.28 var(--asi-font-body);
 }
+
+.asi-char-menu::-webkit-scrollbar { width: 5px; }
+.asi-char-menu::-webkit-scrollbar-track { background: transparent; }
+.asi-char-menu::-webkit-scrollbar-thumb {
+    background: rgba(178, 178, 178, .55);
+    border-radius: 10px;
+}
+
+.asi-char-menu .asi-card-file { font-weight: 600; line-height: 1.4; }
+.asi-card-file small { display: block; font-size: .78rem; font-weight: 400; color: #b1bfa7; }
+.asi-card-file + .asi-card-file { border-top: 1px solid var(--asi-olive-dim); }
+.asi-char-menu .asi-card-file + .asi-helper { padding: .4rem .42rem .55rem; }
 
 .asi-char-menu a,
 .asi-sprites summary {
@@ -435,6 +449,7 @@
     .asi-char-menu {
         position: relative;
         aspect-ratio: auto;
+        max-height: 55svh;
         padding: 0.35rem;
         font-size: 0.8rem;
         border-top: 1px solid var(--asi-olive-dim);
