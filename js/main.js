@@ -11,6 +11,7 @@
 // that should light up this link as "active".
 const NAV_LINKS = [
     { label: 'About Me',   href: 'pages/about.html',      match: ['about.html'] },
+    { label: 'Blog',       href: 'pages/blog.html',       match: ['blog.html'] },
     { label: 'Presets',    href: 'pages/presets.html',    match: ['presets.html', 'presets/'] },
     { label: 'Characters', href: 'pages/characters.html', match: ['characters.html', 'worlds/'] },
     { label: 'Utilities',  href: 'pages/utilities.html',  match: ['utilities.html'] },

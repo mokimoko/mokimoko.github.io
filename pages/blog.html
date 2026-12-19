@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Moki</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .blog-page {
+            flex: 1;
+            width: 100%;
+            max-width: 58rem;
+            margin: 0 auto;
+            padding: clamp(8rem, 19vh, 11rem) clamp(1.25rem, 5vw, 3rem) 5rem;
+        }
+
+        .blog-header {
+            margin-bottom: clamp(2.5rem, 6vw, 4rem);
+        }
+
+        .blog-header h1 {
+            font-size: clamp(4rem, 11vw, 7.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .blog-header p {
+            font-size: 1.05rem;
+        }
+
+        .blog-posts {
+            border-top: 1px solid var(--accent);
+        }
+
+        .blog-empty {
+            padding-top: 1.5rem;
+            font-family: var(--font-h2);
+            font-size: 0.85rem;
+        }
+
+        .blog-post {
+            display: grid;
+            grid-template-columns: 8.5rem minmax(0, 1fr);
+            gap: 1.5rem;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--glass-border);
+            scroll-margin-top: 6rem;
+            overflow-wrap: anywhere;
+        }
+
+        .blog-post time {
+            padding-top: 0.45rem;
+            color: var(--accent);
+            font-family: var(--font-h2);
+            font-size: 0.82rem;
+        }
+
+        .blog-post h2 {
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            font-family: var(--font-h1);
+            font-size: clamp(1.7rem, 4vw, 2.5rem);
+            letter-spacing: normal;
+            text-transform: none;
+        }
+
+        .blog-post h2 a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .blog-post h2 a:hover,
+        .blog-post h2 a:focus-visible,
+        .blog-post:target h2 a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
+        }
+
+        .blog-post-body {
+            max-width: 68ch;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .blog-post-body > * + * {
+            margin-top: 1rem;
+        }
+
+        .blog-post-body a {
+            color: var(--accent);
+        }
+
+        .blog-post-body :is(ul, ol) {
+            padding-inline-start: 1.5em;
+        }
+
+        .blog-post-body img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 36rem) {
+            .blog-post {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .blog-post time {
+                padding-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar"></nav>
+
+    <main class="blog-page">
+        <header class="blog-header">
+            <h1>Blog</h1>
+            <p>Works in progress, things I broke, and thoughts about my characters.</p>
+        </header>
+
+        <section class="blog-posts" aria-label="Posts">
+            <!-- Blog editor start -->
+            <script type="application/json" id="blog-post-data">
+[
+  {
+    "id": "perpetual-wips-b4bad380",
+    "title": "perpetual WIPs",
+    "date": "2026-12-18",
+    "body": "Since I've been learning more about ways I can improve my cards, I've been having a real renaissance with redesigning the ASI bots, and creating my new Tiber series.\n\nUnfortunately that means I've been doing tons of updates.... neverending updates.... \n\nIt's just that I'll have come across a new problem to solve, and it ends up with me finding some new, better way to do things, and then I feel compelled to return to what I JUST finished updating and fix it, too!\n\nEventually I'll get these how I want them. I've done them in such a way that once I do, the process is largely automated (publishing) so I can focus on updating greetings and making images instead of the code side. That's the most fun part ;-;\n\nUltimately I want to upgrade a few other series too.... I have some fun ideas for those I can't wait to try.",
+    "format": "markdown"
+  }
+]
+            </script>
+            <article class="blog-post" id="perpetual-wips-b4bad380">
+                <time datetime="2026-12-18">Dec 18, 2026</time>
+                <div>
+                    <h2><a href="#perpetual-wips-b4bad380">perpetual WIPs</a></h2>
+                    <div class="blog-post-body">
+<p>Since I've been learning more about ways I can improve my cards, I've been having a real renaissance with redesigning the ASI bots, and creating my new Tiber series.</p>
+<p>Unfortunately that means I've been doing tons of updates.... neverending updates....</p>
+<p>It's just that I'll have come across a new problem to solve, and it ends up with me finding some new, better way to do things, and then I feel compelled to return to what I JUST finished updating and fix it, too!</p>
+<p>Eventually I'll get these how I want them. I've done them in such a way that once I do, the process is largely automated (publishing) so I can focus on updating greetings and making images instead of the code side. That's the most fun part ;-;</p>
+<p>Ultimately I want to upgrade a few other series too.... I have some fun ideas for those I can't wait to try.</p>
+                    </div>
+                </div>
+            </article>
+            <!-- Blog editor end -->
+        </section>
+    </main>
+
+    <footer class="subtle-footer">
+        <p>&copy; 2026 Moki.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

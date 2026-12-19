@@ -1,1 +1,5 @@
 /images/_backups/
+
+# Local blog editor
+/tools/blog_editor.py
+/tools/requirements-blog-editor.txt

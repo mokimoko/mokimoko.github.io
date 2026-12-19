@@ -153,6 +153,22 @@ p {
     color: var(--accent);
 }
 
+@media (max-width: 60rem) {
+    #navbar {
+        align-items: center;
+        gap: 1.25rem;
+        padding: 1rem clamp(1rem, 4vw, 2.5rem);
+    }
+
+    .nav-links {
+        gap: clamp(1rem, 2.7vw, 2rem);
+        overflow-x: auto;
+        scrollbar-width: thin;
+        white-space: nowrap;
+        padding: 0.25rem 0;
+    }
+}
+
 /* Buttons */
 .btn {
     display: inline-block;
