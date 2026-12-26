@@ -258,6 +258,20 @@
 }
 
 /* ── Character Grid ─────────────────────────────── */
+#characters { margin-bottom: 0.65rem; }
+
+.download-note {
+    margin: 0 0 1.4rem;
+    font: 300 0.96rem/1.6 var(--asi-font-body);
+    color: #b1b5bc;
+    text-wrap: pretty;
+}
+
+.download-note strong {
+    color: var(--asi-cold-white);
+    font-weight: 500;
+}
+
 .asi-char-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 200px));
