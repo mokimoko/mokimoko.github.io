@@ -1,0 +1,150 @@
+/* Shared CD sleeves. Each world supplies its own type and palette. */
+.asi-page, .ost-asi {
+    --ost-accent: #edbc74;
+    --ost-trim: #a4b98e;
+    --ost-ink: #ece9df;
+    --ost-muted: #a3a6ab;
+    --ost-edge: #383e33;
+    --ost-bg: #111417;
+    --ost-panel: #171b1a;
+    --ost-display: var(--asi-font-display);
+    --ost-body: var(--asi-font-body);
+}
+.tiber-page, .ost-tiber {
+    --ost-accent: #edc688;
+    --ost-trim: var(--tib-gold-bright);
+    --ost-ink: var(--tib-parchment);
+    --ost-muted: #bdac94;
+    --ost-edge: #52402c;
+    --ost-bg: #18110e;
+    --ost-panel: #30171a;
+    --ost-display: var(--tib-font-display);
+    --ost-body: var(--tib-font-serif);
+}
+.ost-section:empty, .ost-jump[hidden] { display:none; }
+.asi-jump-nav { flex-wrap:wrap; }
+.ost-heading, .ost-foot, .ost-bar, .ost-controls, .ost-meta {
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+}
+.ost-heading { margin-bottom:1.7rem; }
+.ost-heading h2 { margin:0; }
+.ost-heading::after { content:''; flex:1; height:1px; background:var(--ost-edge); }
+.ost-heading span, .ost-bar, .ost-artist, .ost-controls a, .ost-meta strong {
+    font:600 .82rem/1.3 var(--ost-display); text-transform:uppercase; letter-spacing:1.8px;
+    color:var(--ost-trim);
+}
+.ost-heading span { order:1; }
+.ost-shelf { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)); gap:2.5rem 2rem; }
+.ost-album {
+    display:block; width:100%; max-width:440px; min-width:0; color:var(--ost-ink);
+    text-decoration:none; font-family:var(--ost-body);
+}
+.ost-case { display:block; position:relative; width:76%; margin-left:1.5%; aspect-ratio:1; isolation:isolate; }
+.ost-disc {
+    position:absolute; left:29%; top:3%; width:94%; height:94%; border-radius:50%; z-index:-1;
+    background:repeating-radial-gradient(circle,transparent 0 1px,#ffffff16 1.2px 1.4px),
+        conic-gradient(from 14deg,#383d42,#797f84 12%,#e3ccb6 15%,#93a59e 18%,#4e545f 20%,
+        #292b31 25%,#707583 30%,#d4c4cb 36%,#a88b6a 38%,#333538 44%,#15171a 52%,#b4b5ac,#37383a);
+    border:1px solid #c3c2b670;
+    box-shadow:0 0 0 2px #25272c,inset 0 0 0 4px #0707098a,inset 0 0 0 5px #e9e1d560,0 18px 23px #000b;
+}
+.tiber-page .ost-disc { filter:sepia(.55); }
+@media (prefers-reduced-motion:no-preference) {
+    .ost-disc { transition:transform .42s ease; }
+    .ost-album:is(:hover,:focus-visible) .ost-disc { transform:translateX(6%) rotate(18deg); }
+}
+.ost-cover {
+    position:absolute; inset:0; background:#121212; border:1px solid #ffffff55;
+    box-shadow:2px 1px 1px #a6a19344,9px 5px 12px #000a,0 18px 29px #000a;
+}
+.ost-cover img { display:block; width:100%; height:100%; object-fit:cover; }
+.ost-cover::before {
+    position:absolute; content:''; left:-1.7%; width:2.1%; top:-1px; bottom:-1px;
+    background:repeating-linear-gradient(90deg,#141312,#5a5653 1px,#181717 2px);
+    border:1px solid #8887;
+}
+.ost-cover::after {
+    content:''; position:absolute; inset:0; box-shadow:inset 0 0 0 2px #fff1,inset 0 -4px 7px #0004;
+    background:linear-gradient(125deg,#fff1,transparent 32%);
+}
+.ost-foot { margin-top:23px; gap:8px; }
+.ost-artist { color:var(--ost-accent); display:block; letter-spacing:2.6px; }
+.ost-title, .ost-player h2 {
+    display:block; font:600 1.65rem/1.15 var(--ost-display); margin:5px 0 0;
+    letter-spacing:.15px; overflow-wrap:anywhere; color:var(--ost-ink); text-transform:none;
+}
+.ost-info { display:block; color:var(--ost-muted); font-size:.92rem; margin-top:6px; }
+.ost-play {
+    display:grid; place-items:center; flex:none; width:44px; height:44px; padding-left:3px;
+    border:1px solid #c79b5fa6; border-radius:50%; color:var(--ost-accent); font:16px sans-serif;
+}
+.ost-album:is(:hover,:focus-visible) .ost-play { background:var(--ost-accent); color:#0b0d0f; }
+.tiber-page .ost-title, .ost-tiber h2 { font-size:1.24rem; line-height:1.35; }
+.tiber-page .ost-artist, .ost-tiber .ost-artist { font-size:.75rem; }
+.asi-char-menu a.ost-listen, .tib-char-menu a.ost-listen {
+    width:100%; padding:.54rem .4rem; line-height:1.25; margin-bottom:.35rem; white-space:normal;
+    border:1px solid #96764a73; background:#b3914817; color:var(--ost-accent); font-weight:500;
+}
+.asi-char-menu a.ost-listen:hover, .tib-char-menu a.ost-listen:hover { background:#b3914833; }
+.tib-char-menu:has(.ost-listen) { max-height:100%; max-width:100%; overflow-y:auto; scrollbar-width:thin; }
+body:has(.ost-player[open]) { overflow:hidden; }
+.ost-player {
+    width:min(1000px,94vw); max-width:none; max-height:94vh; max-height:94dvh;
+    margin:auto; padding:0; border:1px solid var(--ost-edge); color:var(--ost-ink);
+    background:var(--ost-bg); box-shadow:0 24px 100px #000c; overscroll-behavior:contain;
+    font:400 1rem/1.4 var(--ost-body); color-scheme:dark;
+}
+.ost-player::backdrop { background:#020304db; backdrop-filter:blur(7px); }
+.ost-player.ost-tiber { outline:1px solid #b89a5e80; outline-offset:4px; }
+.ost-player button { border:0; background:transparent; color:inherit; cursor:pointer; font:inherit; text-align:left; }
+.ost-player :focus-visible, .ost-album:focus-visible { outline:2px solid var(--ost-accent); outline-offset:-2px; }
+.ost-bar { padding:6px 12px 6px 22px; background:var(--ost-panel); border-bottom:1px solid var(--ost-edge); }
+.ost-bar button { width:40px; height:40px; text-align:center; color:var(--ost-ink); font:25px/1 sans-serif; }
+.ost-bar button:hover { background:#ffffff12; }
+.ost-deck { display:grid; grid-template-columns:1.65fr 1fr; }
+.ost-single { width:min(680px,94vw); }
+.ost-single .ost-deck { display:block; }
+.ost-single .ost-tracks { display:none; }
+.ost-left {
+    background:#0002; padding:22px; display:flex; flex-direction:column;
+    justify-content:center; gap:21px; min-width:0;
+}
+.ost-screen { position:relative; width:100%; aspect-ratio:16/9; min-height:200px; background:#050607; overflow:hidden; }
+.ost-screen iframe, .ost-poster { width:100%; height:100%; border:0; position:absolute; inset:0; }
+.ost-poster { display:grid; place-items:center; isolation:isolate; }
+.ost-poster img:first-child { position:absolute; width:120%; height:120%; object-fit:cover; filter:blur(23px) brightness(.45); z-index:-1; }
+.ost-poster img+img { position:absolute; height:100%; max-width:100%; object-fit:contain; box-shadow:0 0 32px #0007; }
+.ost-poster span {
+    position:relative; background:#f03; border-radius:14px; width:70px; height:49px;
+    display:grid; place-items:center; color:white; font:22px sans-serif; box-shadow:0 3px 12px #0006;
+}
+.ost-poster:hover span { background:#ff183d; }
+.ost-controls { flex-wrap:wrap; }
+.ost-controls a { text-decoration:none; font-size:.78rem; letter-spacing:1px; padding-block:7px; }
+.ost-controls a:hover { color:var(--ost-accent); }
+.ost-tracks { border-left:1px solid var(--ost-edge); min-width:0; }
+.ost-meta { color:var(--ost-muted); font-size:.86rem; padding:17px; border-bottom:1px solid var(--ost-edge); }
+.ost-list { overflow-y:auto; max-height:min(51vh,405px); scrollbar-width:thin; scrollbar-color:var(--ost-edge) transparent; overscroll-behavior:contain; }
+.ost-list button {
+    display:grid; grid-template-columns:22px auto 36px; align-items:center; gap:7px; font-size:.9rem;
+    min-height:44px; width:100%; padding:10px 17px; border-bottom:1px solid #ffffff0c; overflow-wrap:anywhere;
+}
+.ost-tiber .ost-list button { font-size:1.06rem; }
+.ost-list small { font:12px Consolas,monospace; color:var(--ost-muted); }
+.ost-list small:last-child { text-align:right; }
+.ost-list button:hover { background:#c4985614; color:var(--ost-accent); }
+@media(max-width:800px) {
+    .ost-deck { display:block; }
+    .ost-left { padding:14px; gap:14px; }
+    .ost-list { max-height:33vh; }
+    .ost-tracks { border:0; }
+    .ost-meta { border-top:1px solid var(--ost-edge); padding:12px 16px; }
+    .ost-controls { gap:4px; }
+    .ost-heading { gap:10px; }
+    .ost-heading span { letter-spacing:1px; font-size:.72rem; }
+    .ost-heading h2 { font-size:1.22rem; }
+    .ost-shelf { justify-items:center; }
+    .ost-bar { font-size:.75rem; }
+    .ost-title, .ost-player h2 { font-size:1.4rem; }
+    .tiber-page .ost-title, .ost-tiber h2 { font-size:1.15rem; }
+}
