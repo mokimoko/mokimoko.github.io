@@ -124,7 +124,12 @@ body:has(.ost-player[open]) { overflow:hidden; }
 .ost-controls a:hover { color:var(--ost-accent); }
 .ost-tracks { border-left:1px solid var(--ost-edge); min-width:0; }
 .ost-meta { color:var(--ost-muted); font-size:.86rem; padding:17px; border-bottom:1px solid var(--ost-edge); }
-.ost-list { overflow-y:auto; max-height:min(51vh,405px); scrollbar-width:thin; scrollbar-color:var(--ost-edge) transparent; overscroll-behavior:contain; }
+.ost-list { overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--ost-edge) transparent; overscroll-behavior:contain; }
+@media (min-width:801px) {
+    /* Let the player set the row height. Scroll the tracks in all remaining space. */
+    .ost-tracks { display:grid; grid-template-rows:auto minmax(0,1fr); }
+    .ost-list { contain:size; }
+}
 .ost-list button {
     display:grid; grid-template-columns:22px auto 36px; align-items:center; gap:7px; font-size:.9rem;
     min-height:44px; width:100%; padding:10px 17px; border-bottom:1px solid #ffffff0c; overflow-wrap:anywhere;
